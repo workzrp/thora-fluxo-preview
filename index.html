@@ -116,7 +116,7 @@ button{font:inherit;color:inherit}
 .metrics .ic{width:34px;height:34px;padding:8px;border-radius:11px;background:color-mix(in srgb,var(--vio) 18%,transparent);color:var(--vio2)}
 .metrics b{display:block;font-size:12.5px}
 .metrics small{color:var(--mut);font-size:11px}
-.orbit{--O:min(46vh,34vw);position:relative;flex:0 0 var(--O);width:var(--O);height:var(--O);margin-right:clamp(0px,2vw,36px)}
+.orbit{--O:min(46vh,34vw);position:relative;flex:0 0 var(--O);width:var(--O);height:var(--O);margin-right:clamp(0px,2vw,36px)}.orbit{cursor:grab;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}.orbit[data-dragging],.orbit[data-dragging] *{cursor:grabbing!important}
 .orbit .r{position:absolute;inset:0;border:1px dashed var(--line);border-radius:50%}
 .orbit .r2{inset:17%;border-style:solid;opacity:.55}
 .orbit .core{position:absolute;inset:33%;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 68%)}
@@ -828,12 +828,18 @@ button{font:inherit;color:inherit}
   const orbitAngles = orbitNodes.map(node => parseFloat(node.style.getPropertyValue('--b')) || 0);
   const orbitMotionQuery = matchMedia('(prefers-reduced-motion: reduce)');
   let orbitAngle = 0, orbitLastTime = 0;
+  let orbitDrag = null, orbitGlide = 0;
   function updateOrbit(now) {
     if (!orbitNodes.length) return;
     if (!orbitLastTime) orbitLastTime = now;
     const dt = Math.min((now - orbitLastTime) / 1000, .05);
     orbitLastTime = now;
-    const speed = orbitMotionQuery.matches ? 0 : (orbit.matches(':hover') ? .3 : 1);
+    if (!orbitDrag && orbitGlide) {
+      orbitAngle += orbitGlide * dt;
+      orbitGlide *= Math.exp(-dt / .7);
+      if (Math.abs(orbitGlide) < .08) orbitGlide = 0;
+    }
+    const speed = orbitMotionQuery.matches || orbitDrag ? 0 : (orbit.matches(':hover') ? .3 : 1);
     orbitAngle = (orbitAngle + dt * (360 / 58) * speed) % 360;
     orbit.style.setProperty('--rot', orbitAngle.toFixed(2) + 'deg');
     orbitNodes.forEach((node, index) => {
@@ -848,6 +854,60 @@ button{font:inherit;color:inherit}
     });
   }
   orbitMotionQuery.addEventListener?.('change', () => { orbitLastTime = 0; });
+
+  // Arraste manual inspirado no OrbitImages do React Bits.
+  const orbitPointerDown = e => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    const rect = orbit.getBoundingClientRect();
+    orbitDrag = {
+      id: e.pointerId, x: e.clientX, y: e.clientY,
+      startAngle: orbitAngle, active: false, width: rect.width, samples: []
+    };
+    orbitGlide = 0;
+  };
+  const orbitPointerMove = e => {
+    const drag = orbitDrag;
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.active) {
+      if (Math.hypot(dx, dy) < 5) return;
+      if (Math.abs(dy) > Math.abs(dx)) { orbitDrag = null; return; }
+      drag.active = true;
+      try { orbit.setPointerCapture(e.pointerId); } catch {}
+      orbit.setAttribute('data-dragging', '');
+    }
+    const degreesPerPixel = 360 / (Math.PI * Math.max(1, drag.width));
+    orbitAngle = drag.startAngle + dx * degreesPerPixel;
+    const now = performance.now();
+    drag.samples.push([now, dx]);
+    while (drag.samples.length > 2 && now - drag.samples[0][0] > 100) drag.samples.shift();
+    updateOrbit(now);
+  };
+  const orbitEndDrag = (e, cancelled = false) => {
+    const drag = orbitDrag;
+    if (!drag || e.pointerId !== drag.id) return;
+    orbitDrag = null;
+    if (drag.active) {
+      orbit.removeAttribute('data-dragging');
+      try { orbit.releasePointerCapture(e.pointerId); } catch {}
+      const samples = drag.samples;
+      if (!cancelled && samples.length > 1) {
+        const [t0, x0] = samples[0], [t1, x1] = samples[samples.length - 1];
+        if (t1 > t0 && performance.now() - t1 < 100) {
+          const degreesPerPixel = 360 / (Math.PI * Math.max(1, drag.width));
+          orbitGlide = Math.max(-360, Math.min(360, ((x1 - x0) / (t1 - t0)) * 1000 * degreesPerPixel));
+        }
+      }
+    }
+    orbitLastTime = 0;
+  };
+  if (orbit) {
+    orbit.addEventListener('pointerdown', orbitPointerDown);
+    orbit.addEventListener('pointermove', orbitPointerMove);
+    orbit.addEventListener('pointerup', e => orbitEndDrag(e, false));
+    orbit.addEventListener('pointercancel', e => orbitEndDrag(e, true));
+    orbit.addEventListener('lostpointercapture', e => orbitEndDrag(e, true));
+  }
 
   /* ---------- estrelas ---------- */
   const cv = $('#stars'), cx = cv.getContext('2d'), au = $$('.aurora i');
