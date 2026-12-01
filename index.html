@@ -163,58 +163,75 @@ button{font:inherit;color:inherit}
 .stamp.in{opacity:1;transform:rotate(-5deg) scale(1)}
 
 /* ---------- 01 briefing por conversa ---------- */
-.briefing-demo{width:min(100%,1040px);margin:0 auto;padding:clamp(14px,2.2vh,22px);border:1px solid rgba(165,139,255,.28);border-radius:26px;background:linear-gradient(145deg,rgba(38,25,82,.82),rgba(15,10,39,.92));box-shadow:0 28px 80px -38px rgba(115,75,255,.65),0 1px 0 rgba(255,255,255,.06) inset;backdrop-filter:blur(18px)}
-.demo-context{display:grid;grid-template-columns:minmax(180px,.8fr) minmax(220px,1fr) auto;gap:12px;align-items:center;margin-bottom:14px}
-.context-field{display:flex;align-items:center;gap:12px;min-width:0;padding:10px 14px;border:1px solid rgba(165,139,255,.22);border-radius:14px;background:rgba(255,255,255,.045)}
-.context-field span{font-size:11px;color:#AFA4D8;white-space:nowrap}
-.context-field strong{display:flex;justify-content:space-between;gap:10px;min-width:0;width:100%;font-size:12.5px;color:#F5F1FF;font-weight:700}
+.briefing-layout{display:grid;grid-template-columns:minmax(300px,.78fr) minmax(0,1.22fr);gap:clamp(24px,3.2vw,48px);align-items:center;width:100%;max-width:1180px;margin:0 auto}
+.briefing-story{padding:clamp(8px,1.2vw,18px) 0;max-width:470px}
+.story-kicker{display:inline-flex;align-items:center;gap:8px;margin-bottom:15px;color:#BCA9FF;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.story-kicker:before{content:"";width:22px;height:1px;background:linear-gradient(90deg,#9B6CFF,#42DCCB)}
+.story-title{max-width:470px;font:800 clamp(29px,4.1vh,48px)/1.08 Sora,sans-serif;letter-spacing:-.045em;color:#F8F5FF}
+.story-title em{font-style:normal;background:linear-gradient(100deg,#C3A7FF 5%,#8E6BFF 52%,#54D8D0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.story-copy{max-width:430px;margin-top:16px;color:#B8AFD5;font-size:clamp(12px,1.55vh,14px);line-height:1.8}
+.story-steps{display:grid;gap:12px;margin-top:24px}
+.story-step{display:grid;grid-template-columns:34px 1fr;gap:11px;align-items:start;animation:storyIn .65s cubic-bezier(.23,1,.32,1) both}
+.story-step:nth-child(2){animation-delay:.14s}.story-step:nth-child(3){animation-delay:.28s}
+.story-number{display:grid;place-items:center;width:32px;height:32px;border:1px solid rgba(169,139,255,.38);border-radius:11px;background:rgba(137,93,255,.13);color:#C9B7FF;font:700 11px Sora,sans-serif}
+.story-step strong{display:block;margin:1px 0 3px;color:#F1ECFF;font:700 12px Sora,sans-serif}
+.story-step small{display:block;color:#A99FC8;font-size:11px;line-height:1.55}
+.story-note{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:9px 12px;border:1px solid rgba(165,139,255,.2);border-radius:99px;background:rgba(255,255,255,.035);color:#C6BCE4;font-size:10px}
+.story-note b{color:#B89AFF;font-size:13px}
+.briefing-demo{min-width:0;padding:clamp(13px,1.8vh,19px);border:1px solid rgba(165,139,255,.28);border-radius:25px;background:linear-gradient(145deg,rgba(38,25,82,.84),rgba(15,10,39,.94));box-shadow:0 28px 80px -38px rgba(115,75,255,.65),0 1px 0 rgba(255,255,255,.06) inset;backdrop-filter:blur(18px);animation:panelIn .8s cubic-bezier(.23,1,.32,1) both}
+.demo-context{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) auto;gap:9px;align-items:center;margin-bottom:12px}
+.context-field{display:flex;align-items:center;gap:10px;min-width:0;padding:9px 12px;border:1px solid rgba(165,139,255,.22);border-radius:13px;background:rgba(255,255,255,.045)}
+.context-field span{font-size:10px;color:#AFA4D8;white-space:nowrap}
+.context-field strong{display:flex;justify-content:space-between;gap:8px;min-width:0;width:100%;font-size:11px;color:#F5F1FF;font-weight:700}
 .context-field strong i{font-style:normal;color:#B8AEE6}
-.demo-status{display:flex;align-items:center;gap:8px;white-space:nowrap;color:#BDB2E8;font-size:11px}
-.demo-status .live{width:7px;height:7px}
-.chat-window{overflow:hidden;border:1px solid rgba(165,139,255,.24);border-radius:22px;background:rgba(10,7,29,.72);box-shadow:0 12px 36px rgba(0,0,0,.18)}
-.chat-top{display:flex;align-items:center;gap:11px;padding:14px 18px;border-bottom:1px solid rgba(165,139,255,.16);background:rgba(255,255,255,.025)}
-.assistant-mark,.message-avatar{display:grid;place-items:center;flex:none;border:1px solid rgba(184,158,255,.35);background:rgba(126,82,255,.14);border-radius:13px}
-.assistant-mark{width:38px;height:38px;padding:5px}
+.demo-status{display:flex;align-items:center;gap:7px;white-space:nowrap;color:#BDB2E8;font-size:10px}
+.demo-status .live{width:7px;height:7px;flex:none}
+.demo-status.is-done .live{background:#4BE8A0;box-shadow:0 0 12px rgba(75,232,160,.6)}
+.chat-window{overflow:hidden;border:1px solid rgba(165,139,255,.24);border-radius:20px;background:rgba(10,7,29,.72);box-shadow:0 12px 36px rgba(0,0,0,.18)}
+.chat-top{display:flex;align-items:center;gap:10px;padding:12px 15px;border-bottom:1px solid rgba(165,139,255,.16);background:rgba(255,255,255,.025)}
+.assistant-mark,.message-avatar{display:grid;place-items:center;flex:none;border:1px solid rgba(184,158,255,.35);background:rgba(126,82,255,.14);border-radius:12px}
+.assistant-mark{width:34px;height:34px;padding:5px}
 .assistant-mark svg,.message-avatar svg{width:100%;height:100%}
-.chat-top strong{display:block;color:#F5F1FF;font:700 13px Sora,sans-serif}
-.chat-top small{display:block;margin-top:3px;color:#AFA4D8;font-size:11px}
-.secure-label{margin-left:auto;display:flex;align-items:center;gap:7px;color:#AFA4D8;font-size:10.5px}
+.chat-top strong{display:block;color:#F5F1FF;font:700 12px Sora,sans-serif}
+.chat-top small{display:block;margin-top:3px;color:#AFA4D8;font-size:10px}
+.secure-label{margin-left:auto;display:flex;align-items:center;gap:7px;color:#AFA4D8;font-size:9.5px}
 .secure-label i{width:7px;height:7px;border-radius:50%;background:#4BE8A0;box-shadow:0 0 12px rgba(75,232,160,.55)}
-.demo-messages{display:flex;flex-direction:column;gap:16px;min-height:clamp(190px,27vh,270px);max-height:clamp(210px,31vh,310px);overflow-y:auto;padding:clamp(16px,2.4vh,24px) clamp(14px,2.5vw,28px);scrollbar-width:thin;scrollbar-color:rgba(165,139,255,.35) transparent}
-.demo-message{display:flex;align-items:flex-start;gap:10px;max-width:88%;animation:messageIn .35s ease both}
+.demo-messages{display:flex;flex-direction:column;gap:12px;min-height:clamp(190px,27vh,260px);max-height:clamp(190px,27vh,260px);overflow:hidden;padding:clamp(13px,2vh,20px) clamp(12px,1.7vw,20px)}
+.demo-message{display:flex;align-items:flex-start;gap:9px;max-width:92%;animation:messageIn .38s cubic-bezier(.23,1,.32,1) both}
 .demo-message.user{align-self:flex-end;flex-direction:row-reverse}
-.message-avatar{width:30px;height:30px;padding:4px;border-radius:10px}
-.demo-message.user .message-avatar{background:linear-gradient(140deg,#A58BFF,#6635E8);color:#fff}
-.demo-message.user .message-avatar::after{content:"";width:8px;height:8px;border:2px solid #fff;border-radius:50%;box-shadow:0 7px 0 -1px #fff}
+.message-avatar{width:27px;height:27px;padding:4px;border-radius:9px}
+.demo-message.user .message-avatar{background:linear-gradient(140deg,#A58BFF,#6635E8);color:#fff;font-size:8px;font-weight:800}
 .message-content{min-width:0}
-.message-author{display:block;margin:1px 0 5px;color:#AFA4D8;font-size:10px;font-weight:700}
+.message-author{display:block;margin:1px 0 4px;color:#AFA4D8;font-size:9px;font-weight:700}
 .demo-message.user .message-author{text-align:right}
-.message-content p{padding:11px 14px;border:1px solid rgba(165,139,255,.2);border-radius:4px 16px 16px 16px;background:rgba(255,255,255,.055);color:#F1EDFF;font-size:13px;line-height:1.55}
-.demo-message.user .message-content p{border-color:rgba(174,145,255,.35);border-radius:16px 4px 16px 16px;background:linear-gradient(135deg,#7546E9,#5930C6);color:#fff}
-.message-content p strong{color:#fff}
-.typing-dots{display:flex;gap:4px;padding:13px 15px;border:1px solid rgba(165,139,255,.2);border-radius:4px 16px 16px 16px;background:rgba(255,255,255,.055)}
+.message-content p{padding:9px 12px;border:1px solid rgba(165,139,255,.2);border-radius:4px 14px 14px 14px;background:rgba(255,255,255,.055);color:#F1EDFF;font-size:11px;line-height:1.5}
+.demo-message.user .message-content p{border-color:rgba(174,145,255,.35);border-radius:14px 4px 14px 14px;background:linear-gradient(135deg,#7546E9,#5930C6);color:#fff}
+.typing-dots{display:flex;gap:4px;padding:11px 13px;border:1px solid rgba(165,139,255,.2);border-radius:4px 14px 14px 14px;background:rgba(255,255,255,.055)}
 .typing-dots i{width:5px;height:5px;border-radius:50%;background:#B9A5FF;animation:typing 1s infinite}
 .typing-dots i:nth-child(2){animation-delay:.15s}.typing-dots i:nth-child(3){animation-delay:.3s}
-.suggestions{display:flex;flex-wrap:wrap;gap:8px;padding:0 clamp(14px,2.5vw,28px) 14px 68px}
-.suggestion{padding:7px 12px;border:1px solid rgba(165,139,255,.28);border-radius:99px;background:rgba(139,92,255,.09);color:#D5C9FF;font:500 11px Manrope,sans-serif;cursor:pointer;transition:.2s}
-.suggestion:hover{border-color:#A58BFF;background:rgba(139,92,255,.2);transform:translateY(-1px)}
-.demo-composer{position:relative;display:flex;align-items:center;gap:10px;margin:0 14px 12px;padding:9px 10px;border:1px solid rgba(165,139,255,.35);border-radius:18px;background:#211A38;box-shadow:0 0 0 3px rgba(139,92,255,.055)}
-.attach-button{width:34px;height:34px;flex:none;border:1px solid rgba(255,255,255,.16);border-radius:50%;background:rgba(255,255,255,.08);color:#E9E2FF;font-size:25px;line-height:1;cursor:pointer;transition:.2s}
-.attach-button:hover{background:rgba(139,92,255,.28);border-color:#A58BFF}
-.demo-composer textarea{flex:1;min-width:0;max-height:88px;resize:none;border:0;outline:0;background:transparent;color:#fff;font:500 13px Manrope,sans-serif;line-height:1.5;padding:7px 2px}
-.demo-composer textarea::placeholder{color:#A69BBF}
-.composer-hint{display:none}
-.send-button{display:flex;align-items:center;gap:10px;flex:none;padding:9px 13px;border:1px solid rgba(202,178,255,.45);border-radius:12px;background:linear-gradient(135deg,#914CFF,#6414D2);color:#fff;font:700 11.5px Sora,sans-serif;box-shadow:0 6px 20px rgba(111,45,220,.3);cursor:pointer;transition:.2s}
-.send-button:hover{transform:translateY(-1px);filter:brightness(1.1)}
-.send-button b{display:grid;place-items:center;width:21px;height:21px;border-radius:7px;background:rgba(255,255,255,.18);font-size:15px}
-.send-button:disabled{opacity:.5;cursor:wait;transform:none}
-.demo-footnote{display:flex;justify-content:center;align-items:center;gap:7px;padding:0 12px 13px;color:#9D92C4;font-size:10.5px;text-align:center}
-.demo-footnote span{color:#B99AFF}
+.generated-brief{display:grid;grid-template-columns:26px 1fr;gap:9px;margin:0 0 0 36px;padding:12px;border:1px solid rgba(75,232,160,.28);border-radius:14px;background:linear-gradient(140deg,rgba(29,93,78,.2),rgba(255,255,255,.045));animation:briefIn .55s cubic-bezier(.23,1,.32,1) both}
+.generated-icon{display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:rgba(75,232,160,.14);color:#64E8B1;font-size:14px}
+.generated-brief strong{display:block;color:#EFFFF7;font:700 11px Sora,sans-serif}
+.generated-brief small{display:block;margin-top:3px;color:#A9DCC8;font-size:9px}
+.generated-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.generated-tags span{padding:4px 7px;border:1px solid rgba(75,232,160,.18);border-radius:99px;color:#BCEBD7;font-size:8px}
+.demo-progress{display:flex;align-items:center;gap:8px;padding:10px 13px;border-top:1px solid rgba(165,139,255,.12);color:#AFA4D8;font-size:9px}
+.progress-track{height:3px;flex:1;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.08)}
+.progress-track i{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#9666FF,#4ADBCB);transition:width .6s ease-out}
+.demo-progress.done{color:#75E7B5}
+.demo-progress.done .progress-track i{width:100%}
+.demo-caption{display:flex;justify-content:center;align-items:center;gap:6px;padding:10px 4px 0;color:#9D92C4;font-size:9px;text-align:center}
+.demo-caption b{color:#B99AFF}
 @keyframes messageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes typing{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
-@media (max-width:860px){.briefing-demo{padding:10px;border-radius:20px}.demo-context{grid-template-columns:1fr 1fr;gap:7px}.demo-status{grid-column:1/-1;padding-left:4px}.context-field{padding:8px 10px;gap:7px}.context-field span{font-size:10px}.context-field strong{font-size:11px}.chat-top{padding:11px 13px}.secure-label{display:none}.demo-messages{min-height:clamp(170px,25vh,230px);max-height:28vh;padding:14px 12px}.demo-message{max-width:96%}.message-content p{font-size:12px;padding:9px 11px}.suggestions{padding:0 12px 12px}.suggestion{font-size:10px;padding:6px 9px}.demo-composer{margin:0 8px 10px;padding:7px;gap:7px}.send-button{padding:8px 10px}.send-button span{display:none}.demo-footnote{font-size:9.5px}}
-@media (max-width:420px){.demo-context{grid-template-columns:1fr}.demo-status{grid-column:auto}.context-field.job{display:none}.briefing-demo{padding:8px}.demo-composer textarea{font-size:12px}.message-avatar{width:26px;height:26px}.demo-message{gap:7px}}
-
+@keyframes storyIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes panelIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+@keyframes briefIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:1050px){.briefing-layout{grid-template-columns:minmax(260px,.72fr) minmax(0,1.28fr);gap:22px}.story-title{font-size:clamp(27px,3.8vh,40px)}.demo-context{grid-template-columns:1fr 1fr}.demo-status{grid-column:1/-1;padding-left:3px}}
+@media (max-width:760px){.briefing-layout{grid-template-columns:1fr;gap:14px;max-width:620px}.briefing-story{max-width:none;padding:0}.story-kicker{margin-bottom:7px}.story-title{font-size:clamp(24px,3.2vh,32px);max-width:560px}.story-copy{margin-top:7px;font-size:11px;line-height:1.55}.story-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:11px}.story-step{grid-template-columns:25px 1fr;gap:6px}.story-number{width:24px;height:24px;border-radius:8px;font-size:9px}.story-step strong{font-size:9px}.story-step small{font-size:8px;line-height:1.35}.story-note{margin-top:9px;padding:6px 9px;font-size:8px}.briefing-demo{padding:9px;border-radius:17px}.demo-context{grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}.context-field{padding:7px 8px;gap:6px}.context-field span{font-size:8px}.context-field strong{font-size:9px}.demo-status{font-size:8px}.chat-top{padding:8px 10px}.assistant-mark{width:28px;height:28px}.chat-top strong{font-size:10px}.chat-top small{font-size:8px}.secure-label{display:none}.demo-messages{min-height:clamp(120px,18vh,165px);max-height:clamp(120px,18vh,165px);gap:8px;padding:10px}.demo-message{max-width:98%;gap:6px}.message-avatar{width:22px;height:22px}.message-content p{font-size:9px;padding:7px 9px}.generated-brief{margin-left:27px;padding:8px}.generated-brief strong{font-size:9px}.generated-brief small{font-size:8px}.generated-tags span{font-size:7px}.demo-progress{padding:7px 9px;font-size:8px}.demo-caption{padding-top:6px;font-size:8px}}
+@media (max-width:420px){.briefing-layout{gap:10px}.story-steps{gap:5px}.story-step{grid-template-columns:1fr;gap:4px}.story-copy{display:none}.story-note{display:none}.demo-context{grid-template-columns:1fr 1fr}.context-field.job{display:flex}.demo-status{grid-column:1/-1}.briefing-demo{padding:7px}.demo-messages{min-height:110px;max-height:110px}}
+@media (prefers-reduced-motion:reduce){.briefing-story *,.briefing-demo,.demo-message,.generated-brief{animation:none!important;transition:none!important}.typing-dots i{animation:none!important;opacity:.8}}
+ 
 /* ---------- 02 pauta ---------- */
 .pauta{color:#F3F0FF;border-radius:28px;padding:clamp(12px,2.2vh,22px);background:linear-gradient(160deg,#1B1054,#0B0728 70%);border:1px solid rgba(165,139,255,.4);box-shadow:0 0 0 1px rgba(255,255,255,.04) inset,0 30px 90px -30px rgba(123,77,255,.8)}
 .pbar{display:flex;align-items:center;gap:10px;padding:2px 4px clamp(8px,1.6vh,16px);font-size:12.5px;color:#B8AEE6}
@@ -451,37 +468,39 @@ button{font:inherit;color:inherit}
     <section class="scene" id="s1" aria-label="01 Entrada e briefing por conversa">
       <div class="wrap">
         <header class="shead"><span class="badge b-vio">01</span><div><h2>Entrada / Briefing</h2><p>Uma conversa simples transforma a ideia em uma demanda completa</p></div></header>
-        <div class="briefing-demo">
-          <div class="demo-context">
-            <div class="context-field"><span>Cliente</span><strong>Credicitrus <i>⌄</i></strong></div>
-            <div class="context-field job"><span>Nome do job</span><strong>Campanha Plano Safra 2026</strong></div>
-            <div class="demo-status"><span class="live"></span>Briefing em construção</div>
+        <div class="briefing-layout">
+          <div class="briefing-story">
+            <div class="story-kicker">Briefing sem complicação</div>
+            <h3 class="story-title">Sua ideia. Uma conversa. <em>Um briefing pronto.</em></h3>
+            <p class="story-copy">Você conversa com a Braindly como falaria com alguém do time. O agente faz as perguntas certas, organiza o que você conta e transforma tudo em um briefing claro para a equipe.</p>
+            <div class="story-steps">
+              <div class="story-step"><span class="story-number">01</span><div><strong>Conte o que precisa</strong><small>Comece com uma ideia, mesmo que ainda esteja no início.</small></div></div>
+              <div class="story-step"><span class="story-number">02</span><div><strong>Responda no seu ritmo</strong><small>A conversa conduz você pelas informações importantes.</small></div></div>
+              <div class="story-step"><span class="story-number">03</span><div><strong>Receba tudo organizado</strong><small>O briefing fica estruturado para seguir com o time.</small></div></div>
+            </div>
+            <div class="story-note"><b>✦</b> Sem formulários longos. Sem precisar saber tudo de início.</div>
           </div>
-          <div class="chat-window">
-            <div class="chat-top">
-              <div class="assistant-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#brainMark"/></svg></div>
-              <div><strong>Conversa com a Braindly</strong><small>Vamos construir seu briefing juntos</small></div>
-              <span class="secure-label"><i></i>Assistente inteligente</span>
+          <div class="briefing-demo">
+            <div class="demo-context">
+              <div class="context-field"><span>Cliente</span><strong>Credicitrus <i>⌄</i></strong></div>
+              <div class="context-field job"><span>Nome do job</span><strong>Campanha Plano Safra 2026</strong></div>
+              <div class="demo-status" id="demoStatus"><span class="live"></span><span id="demoStatusText">Conversa em andamento</span></div>
             </div>
-            <div class="demo-messages" id="demoMessages" aria-live="polite">
-              <div class="demo-message assistant">
-                <div class="message-avatar"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#brainMark"/></svg></div>
-                <div class="message-content"><span class="message-author">Braindly</span><p>Oi! Vamos tirar essa ideia do papel. Me conta: <strong>o que você precisa criar?</strong></p></div>
+            <div class="chat-window">
+              <div class="chat-top">
+                <div class="assistant-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#brainMark"/></svg></div>
+                <div><strong>Conversa com a Braindly</strong><small>Vamos construir seu briefing juntos</small></div>
+                <span class="secure-label"><i></i>Demonstração ao vivo</span>
               </div>
+              <div class="demo-messages" id="demoMessages" aria-hidden="true">
+                <div class="demo-message assistant">
+                  <div class="message-avatar"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#brainMark"/></svg></div>
+                  <div class="message-content"><span class="message-author">Braindly</span><p>Oi! Vamos montar o briefing da Campanha Plano Safra. <strong>O que precisamos criar?</strong></p></div>
+                </div>
+              </div>
+              <div class="demo-progress" id="demoProgress"><span id="demoProgressLabel">Entendendo a demanda</span><div class="progress-track"><i id="demoProgressBar"></i></div></div>
             </div>
-            <div class="suggestions" id="demoSuggestions">
-              <button type="button" class="suggestion">Uma campanha</button>
-              <button type="button" class="suggestion">Um post para redes sociais</button>
-              <button type="button" class="suggestion">Um material institucional</button>
-            </div>
-            <form class="demo-composer" id="demoForm">
-              <input type="file" id="demoFile" hidden multiple>
-              <button class="attach-button" type="button" id="demoAttach" aria-label="Adicionar anexo" title="Adicionar anexo">+</button>
-              <textarea id="demoInput" rows="1" placeholder="O que vamos criar?" aria-label="Digite sua resposta"></textarea>
-              <span class="composer-hint">A conversa organiza as informações por você.</span>
-              <button class="send-button" type="submit"><span>Enviar</span><b>↑</b></button>
-            </form>
-            <div class="demo-footnote"><span>✦</span> Sem formulários longos. Sem precisar saber todas as respostas agora.</div>
+            <div class="demo-caption"><b>✦</b> Prévia ilustrativa de uma conversa com o agente</div>
           </div>
         </div>
       </div>
@@ -795,86 +814,63 @@ button{font:inherit;color:inherit}
     requestAnimationFrame(frame);
   }
 
-  /* ---------- protótipo interativo do briefing ---------- */
-  const demoForm = $('#demoForm');
-  const demoInput = $('#demoInput');
+  /* ---------- demonstração animada do briefing ---------- */
   const demoMessages = $('#demoMessages');
-  const demoSuggestions = $('#demoSuggestions');
-  const demoSend = $('.send-button', demoForm);
-  const demoFile = $('#demoFile');
-  let demoTurn = 0;
-  const demoPrompts = [
-    'Legal! E qual resultado você espera alcançar com essa peça ou campanha? Pode me contar do seu jeito.',
-    'Entendi. Para quem a gente precisa falar e em quais canais esse material vai aparecer?',
-    'Perfeito. Tem algum prazo, referência ou orientação da marca que eu deva considerar?',
-    'Ótimo, já temos um bom contexto para seguir. Quer acrescentar mais alguma informação antes de encaminharmos a solicitação?'
-  ];
-  function addDemoMessage(text, who) {
-    const item = document.createElement('div');
-    item.className = 'demo-message ' + who;
-    const avatar = document.createElement('div');
-    avatar.className = 'message-avatar';
-    if (who === 'assistant') avatar.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#brainMark"/></svg>';
-    else avatar.textContent = 'Você';
-    const content = document.createElement('div');
-    content.className = 'message-content';
-    const author = document.createElement('span');
-    author.className = 'message-author';
-    author.textContent = who === 'assistant' ? 'Braindly' : 'Você';
-    const p = document.createElement('p');
-    p.textContent = text;
-    content.append(author, p);
-    item.append(avatar, content);
-    demoMessages.append(item);
-    demoMessages.scrollTop = demoMessages.scrollHeight;
+  const demoStatus = $('#demoStatus');
+  const demoStatusText = $('#demoStatusText');
+  const demoProgress = $('#demoProgress');
+  const demoProgressLabel = $('#demoProgressLabel');
+  const demoProgressBar = $('#demoProgressBar');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let demoTimers = [];
+  let demoCycle = 0;
+  function scheduleDemo(fn, delay) { demoTimers.push(setTimeout(fn, delay)); }
+  function messageMarkup(text, who) {
+    const avatar = who === 'assistant'
+      ? '<div class="message-avatar"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#brainMark"/></svg></div>'
+      : '<div class="message-avatar">GF</div>';
+    return '<div class="demo-message ' + who + '">' + avatar + '<div class="message-content"><span class="message-author">' + (who === 'assistant' ? 'Braindly' : 'Você') + '</span><p>' + text + '</p></div></div>';
   }
-  function demoReply() {
-    const wrap = document.createElement('div');
-    wrap.className = 'demo-message assistant';
-    wrap.innerHTML = '<div class="message-avatar"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#brainMark"/></svg></div><div class="message-content"><span class="message-author">Braindly</span><div class="typing-dots"><i></i><i></i><i></i></div></div>';
-    demoMessages.append(wrap);
-    demoMessages.scrollTop = demoMessages.scrollHeight;
-    setTimeout(() => {
-      wrap.remove();
-      addDemoMessage(demoPrompts[Math.min(demoTurn, demoPrompts.length - 1)], 'assistant');
-      demoSend.disabled = false;
-      demoInput.focus();
-      demoMessages.scrollTop = demoMessages.scrollHeight;
-    }, 850);
+  function typingMarkup() {
+    return '<div class="demo-message assistant"><div class="message-avatar"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#brainMark"/></svg></div><div class="message-content"><span class="message-author">Braindly</span><div class="typing-dots"><i></i><i></i><i></i></div></div></div>';
   }
-  function submitDemoMessage(value) {
-    const clean = value.trim();
-    if (!clean || demoSend.disabled) return;
-    addDemoMessage(clean, 'user');
-    demoInput.value = '';
-    demoInput.style.height = 'auto';
-    demoSuggestions.hidden = true;
-    demoSend.disabled = true;
-    demoTurn++;
-    demoReply();
+  function startDemoCycle() {
+    demoTimers.forEach(clearTimeout); demoTimers = [];
+    demoMessages.innerHTML = messageMarkup('Oi! Vamos montar o briefing da Campanha Plano Safra. <strong>O que precisamos criar?</strong>', 'assistant');
+    demoStatus.classList.remove('is-done');
+    demoStatusText.textContent = 'Conversa em andamento';
+    demoProgress.classList.remove('done');
+    demoProgressLabel.textContent = 'Entendendo a demanda';
+    demoProgressBar.style.width = '12%';
+    scheduleDemo(() => {
+      demoMessages.insertAdjacentHTML('beforeend', messageMarkup('Uma campanha para divulgar as condições do Plano Safra 2026.', 'user'));
+      demoProgressLabel.textContent = 'Organizando as informações';
+      demoProgressBar.style.width = '42%';
+    }, reducedMotion ? 150 : 1900);
+    scheduleDemo(() => {
+      demoMessages.insertAdjacentHTML('beforeend', typingMarkup());
+      demoProgressLabel.textContent = 'Identificando os pontos principais';
+      demoProgressBar.style.width = '68%';
+    }, reducedMotion ? 300 : 3600);
+    scheduleDemo(() => {
+      const typing = demoMessages.querySelector('.typing-dots');
+      if (typing) typing.closest('.demo-message').remove();
+      demoMessages.insertAdjacentHTML('beforeend', messageMarkup('Perfeito! Já tenho o contexto. Vou estruturar objetivo, público e direcionamento para a equipe.', 'assistant'));
+      demoProgressLabel.textContent = 'Finalizando briefing';
+      demoProgressBar.style.width = '86%';
+    }, reducedMotion ? 450 : 5000);
+    scheduleDemo(() => {
+      demoMessages.insertAdjacentHTML('beforeend',
+        '<div class="generated-brief"><div class="generated-icon">✓</div><div><strong>Briefing estruturado!</strong><small>Campanha Plano Safra 2026 · Credicitrus</small><div class="generated-tags"><span>Objetivo definido</span><span>Público identificado</span><span>Direcionamento organizado</span></div></div></div>');
+      demoStatus.classList.add('is-done');
+      demoStatusText.textContent = 'Briefing gerado';
+      demoProgress.classList.add('done');
+      demoProgressLabel.textContent = 'Briefing pronto para seguir';
+      demoProgressBar.style.width = '100%';
+    }, reducedMotion ? 600 : 6900);
+    scheduleDemo(() => { demoCycle++; startDemoCycle(); }, reducedMotion ? 5200 : 12500);
   }
-  demoForm.addEventListener('submit', e => { e.preventDefault(); submitDemoMessage(demoInput.value); });
-  demoInput.addEventListener('input', () => {
-    demoInput.style.height = 'auto';
-    demoInput.style.height = Math.min(demoInput.scrollHeight, 88) + 'px';
-  });
-  demoInput.addEventListener('keydown', e => {
-    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); demoForm.requestSubmit(); }
-  });
-  demoSuggestions.addEventListener('click', e => {
-    const chip = e.target.closest('.suggestion');
-    if (chip) submitDemoMessage(chip.textContent);
-  });
-  $('#demoAttach').addEventListener('click', () => demoFile.click());
-  demoFile.addEventListener('change', () => {
-    if (demoFile.files.length) {
-      const names = [...demoFile.files].map(file => file.name).join(', ');
-      addDemoMessage('Anexei: ' + names, 'user');
-      demoSuggestions.hidden = true;
-      demoTurn++;
-      demoReply();
-    }
-  });
+  startDemoCycle();
 
   /* interações do final */
   const poster = $('#poster');
