@@ -447,6 +447,35 @@ button{font:inherit;color:inherit}
 /* Google Material Symbols no rodapé */
 .dlab .dock-icon{display:grid;place-items:center;font-family:'Material Symbols Rounded';font-size:23px;font-weight:400;line-height:1;font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
 .cell .dock-symbol{display:grid;place-items:center;font-family:'Material Symbols Rounded';font-size:22px;font-weight:400;line-height:1;font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
+
+/* Padronização rigorosa dos ícones do rodapé */
+.dock-in > .dlab,
+.dock-in > .cell{min-width:0;box-sizing:border-box}
+.dock-in > .dlab .dock-icon,
+.dock-in > .cell .dock-symbol{
+  box-sizing:border-box;
+  display:grid;
+  place-items:center;
+  width:40px;
+  min-width:40px;
+  max-width:40px;
+  height:40px;
+  min-height:40px;
+  max-height:40px;
+  flex:0 0 40px;
+  padding:0;
+  margin:0;
+  border-radius:11px;
+  line-height:1;
+  font-size:22px;
+  text-align:center;
+  vertical-align:middle;
+}
+.dock-in > .cell{align-items:center}
+.dock-in > .cell > div,
+.dock-in > .dlab > div{min-width:0}
+.dock-in > .cell .dock-symbol{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
+.dock-in > .dlab .dock-icon{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -645,7 +674,7 @@ button{font:inherit;color:inherit}
     <div class="cell"><span class="ic dock-symbol material-symbols-rounded" aria-hidden="true">menu_book</span><div><b>Conhecimento da marca</b><small>Guide Book, Guide Design, logos, fontes, voz e regras.</small></div></div>
     <div class="cell"><span class="ic dock-symbol material-symbols-rounded" aria-hidden="true">perm_media</span><div><b>Biblioteca de produção</b><small>Templates, assets, referências e materiais aprovados.</small></div></div>
     <div class="cell"><span class="ic dock-symbol material-symbols-rounded" aria-hidden="true">folder_copy</span><div><b>Arquivos e versões</b><small>Originais, versões intermediárias e entregas finais.</small></div></div>
-    <div class="cell"><i class="ic" data-i="chart"></i><div><b>Aprendizado</b><small>Feedbacks, aprovações e padrões para melhorar a operação.</small></div></div>
+    <div class="cell"><span class="ic dock-symbol material-symbols-rounded" aria-hidden="true">model_training</span><div><b>Aprendizado</b><small>Feedbacks, aprovações e padrões para melhorar a operação.</small></div></div>
   </div>
 </footer>
 
