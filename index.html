@@ -824,7 +824,7 @@ button{font:inherit;color:inherit}
 
   /* órbita do hero — profundidade inspirada no Orbit Images do React Bits */
   const orbit = $('#orbit');
-  const orbitNodes = orbit ? $('.on', orbit) : [];
+  const orbitNodes = orbit ? $$('.on', orbit) : [];
   const orbitAngles = orbitNodes.map(node => parseFloat(node.style.getPropertyValue('--b')) || 0);
   const orbitMotionQuery = matchMedia('(prefers-reduced-motion: reduce)');
   let orbitAngle = 0, orbitLastTime = 0;
