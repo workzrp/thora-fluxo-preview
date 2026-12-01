@@ -492,7 +492,6 @@ button{font:inherit;color:inherit}
               <div class="story-step"><span class="story-number">02</span><div><strong>Responda no seu ritmo</strong><small>A conversa conduz você pelas informações importantes.</small></div></div>
               <div class="story-step"><span class="story-number">03</span><div><strong>Receba tudo organizado</strong><small>O briefing fica estruturado para seguir com o time.</small></div></div>
             </div>
-            <div class="story-note"><b>✦</b> Sem formulários longos. Sem precisar saber tudo de início.</div>
           </div>
           <div class="briefing-demo">
             <div class="demo-context">
@@ -745,7 +744,7 @@ button{font:inherit;color:inherit}
   function setDock(i) {
     if (i === dockScene) return; dockScene = i; const d = DK[i];
     cells.forEach((c, k) => c.classList.toggle('on', !!d && d.c.includes(k)));
-    dcap.classList.toggle('on', !!d);
+    dcap.classList.toggle('on', !!d && i !== 1);
     if (d) { dText.textContent = d.t; dArrow.textContent = d.a; dArrow.className = d.a === '↑' ? 'up' : d.a === '↺' ? 'rot' : ''; }
   }
 
