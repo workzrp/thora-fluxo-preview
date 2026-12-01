@@ -370,6 +370,14 @@ button{font:inherit;color:inherit}
 
 /* ---------- 06 repositório (dock) ---------- */
 .dock{position:fixed;inset:auto 0 0 0;z-index:30;padding:0 clamp(12px,3vw,40px) calc(env(safe-area-inset-bottom,0px) + clamp(8px,1.6vh,16px))}
+/* Alinhamento consistente dos títulos e descrições no rodapé */
+.dock-in{align-items:start}
+.dlab{align-items:flex-start}
+.dlab .badge{flex:none}
+.dlab>div,.cell>div{min-width:0}
+.dlab b,.cell b{min-height:2.4em;display:flex;align-items:flex-start}
+.dlab small,.cell small{line-height:1.35}
+@media(max-width:760px){.dlab b,.cell b{min-height:0}}
 .dock-in{position:relative;display:grid;grid-template-columns:minmax(150px,.85fr) repeat(4,1fr);gap:8px;border:1px solid var(--line);border-radius:22px;background:color-mix(in srgb,var(--bg) 88%,transparent);padding:8px;box-shadow:var(--shadow)}
 .dlab{display:flex;align-items:center;gap:10px;padding:4px 8px}
 .dlab .badge{width:40px;height:40px;font-size:15px;border-radius:12px;background:linear-gradient(140deg,var(--vio2),var(--vio))}
@@ -611,11 +619,11 @@ button{font:inherit;color:inherit}
 <footer class="dock" aria-label="06 Repositório">
   <div class="dock-in">
     <div class="dcap" id="dcap"><em id="dArrow">↑</em><span id="dText"></span></div>
-    <div class="dlab"><span class="badge">06</span><div><b>Repositório</b><small>Memória e biblioteca da operação</small></div></div>
-    <div class="cell"><i class="ic" data-i="book"></i><div><b>Conhecimento da marca</b><small>Guide Book, Guide Design, logos, fontes, voz e regras.</small></div></div>
-    <div class="cell"><i class="ic" data-i="image"></i><div><b>Biblioteca de produção</b><small>Templates, assets, referências e materiais aprovados.</small></div></div>
-    <div class="cell"><i class="ic" data-i="db"></i><div><b>Arquivos e versões</b><small>Originais, versões intermediárias e entregas finais.</small></div></div>
-    <div class="cell"><i class="ic" data-i="chart"></i><div><b>Aprendizado</b><small>Feedbacks, aprovações e padrões para melhorar a operação.</small></div></div>
+    <div class="dlab"><span class="badge">06</span><div><b>Repositório</b><small>Todas as informações e identidade da sua marca</small></div></div>
+    <div class="cell"><i class="ic" data-i="book"></i><div><b>Conhecimento da marca</b><small>Crie os materiais de acordo com o briefing e repositório</small></div></div>
+    <div class="cell"><i class="ic" data-i="image"></i><div><b>Biblioteca de produção</b><small>Acompanhe seus jobs e demandas</small></div></div>
+    <div class="cell"><i class="ic" data-i="db"></i><div><b>Arquivos e versões</b><small>Consulte e baixe os trabalhos criados</small></div></div>
+    <div class="cell"><i class="ic" data-i="chart"></i><div><b>Aprendizado</b><small>A IA aprende e melhora com cada nova demanda</small></div></div>
   </div>
 </footer>
 
