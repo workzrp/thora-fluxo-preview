@@ -447,6 +447,60 @@ button{font:inherit;color:inherit}
 }
 .dock .dlab>div,.dock .cell>div{min-width:0}
 .dock .dlab,.dock .cell{align-items:flex-start}
+
+/* Rodapé estático: destaque especular acompanha o cursor, sem animação por scroll */
+.dock .cell{
+  position:relative;
+  isolation:isolate;
+  transform:translate3d(0,0,0);
+  border:1px solid transparent;
+  background:transparent;
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background-color .22s ease;
+}
+.dock .cell::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  border-radius:inherit;
+  pointer-events:none;
+  opacity:0;
+  background:radial-gradient(190px circle at var(--spec-x,50%) var(--spec-y,50%),rgba(205,187,255,.19),rgba(153,119,255,.07) 38%,transparent 72%);
+  transition:opacity .2s ease;
+}
+.dock .cell::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  border-radius:inherit;
+  padding:1px;
+  pointer-events:none;
+  opacity:0;
+  background:radial-gradient(150px circle at var(--spec-x,50%) var(--spec-y,50%),rgba(235,224,255,.9),rgba(156,121,255,.42) 34%,rgba(255,255,255,.08) 68%,transparent 78%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  transition:opacity .2s ease;
+}
+@media(hover:hover) and (pointer:fine){
+  .dock .cell:hover{
+    transform:translate3d(0,-2px,0) scale(1.025);
+    border-color:rgba(190,164,255,.28);
+    background:rgba(255,255,255,.045);
+    box-shadow:0 10px 28px -18px rgba(165,125,255,.55),0 0 18px -12px rgba(220,205,255,.65);
+  }
+  .dock .cell:hover::before,.dock .cell:hover::after{opacity:1}
+}
+.dock .cell:focus-visible{
+  outline:2px solid rgba(190,164,255,.8);
+  outline-offset:2px;
+}
+@media(prefers-reduced-motion:reduce){
+  .dock .cell{transition:none}
+  .dock .cell:hover{transform:none}
+  .dock .cell::before,.dock .cell::after{transition:none}
+}
 </style>
 </head>
 <body>
@@ -634,7 +688,6 @@ button{font:inherit;color:inherit}
 
 <footer class="dock" aria-label="06 Repositório">
   <div class="dock-in">
-    <div class="dcap" id="dcap"><em id="dArrow">↑</em><span id="dText"></span></div>
     <div class="dlab"><span class="badge">06</span><div><b>Repositório</b><small>Todas as informações e identidade da sua marca</small></div></div>
     <div class="cell"><i class="ic" data-i="book"></i><div><b>Conhecimento da marca</b><small>Crie os materiais de acordo com o briefing e repositório</small></div></div>
     <div class="cell"><i class="ic" data-i="image"></i><div><b>Biblioteca de produção</b><small>Acompanhe seus jobs e demandas</small></div></div>
@@ -757,23 +810,17 @@ button{font:inherit;color:inherit}
   const ho = $('#handoff'), hoText = $('#hoText');
   const HO = ['Nova demanda', 'Briefing estruturado e validado', 'Tarefas distribuídas e contexto', 'Resultado aprovado', 'Material final publicado'];
 
-  /* dock */
-  const cells = $$('.cell'), dcap = $('#dcap'), dText = $('#dText'), dArrow = $('#dArrow');
-  const DK = [
-    null,
-    { t: 'Consulta conhecimento e materiais de referência', a: '↑', c: [0, 1] },
-    { t: 'Consulta conhecimento e materiais de referência', a: '↑', c: [0] },
-    { t: 'Salva materiais gerados e versões aprovadas', a: '↓', c: [1, 2] },
-    { t: 'Arquivamento dos materiais e versões', a: '↓', c: [2] },
-    { t: 'Alimenta a biblioteca e o aprendizado', a: '↺', c: [1, 3] }
-  ];
-  let dockScene = -1;
-  function setDock(i) {
-    if (i === dockScene) return; dockScene = i; const d = DK[i];
-    cells.forEach((c, k) => c.classList.toggle('on', !!d && d.c.includes(k)));
-    dcap.classList.toggle('on', !!d && i !== 1);
-    if (d) { dText.textContent = d.t; dArrow.textContent = d.a; dArrow.className = d.a === '↑' ? 'up' : d.a === '↺' ? 'rot' : ''; }
-  }
+  /* Specular highlight: acompanha o ponteiro somente nos cards do rodapé */
+  $$('.dock .cell').forEach(cell => {
+    cell.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      const r = cell.getBoundingClientRect();
+      cell.style.setProperty('--spec-x', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+      cell.style.setProperty('--spec-y', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    }, { passive:true });
+  });
+
+  /* Rodapé: interações locais por hover, sem vínculo com a rolagem */
 
   /* órbita do hero */
   const orbit = $('#orbit');
@@ -829,7 +876,6 @@ button{font:inherit;color:inherit}
       L.near = near; cName.textContent = NAMES[near];
       cNum.textContent = near === 0 ? 'Role para começar' : 'Etapa ' + String(near).padStart(2, '0') + ' de 05';
       nds.forEach((n, k) => { n.classList.toggle('act', k === near && k > 0); n.classList.toggle('done', k < near); });
-      setDock(near);
     }
 
     const o = s.travel >= 0 ? +Math.pow(Math.sin(Math.PI * s.travel), 1.4).toFixed(3) : 0;
@@ -917,7 +963,6 @@ button{font:inherit;color:inherit}
     poster.style.setProperty('--my', ((e.clientY / innerHeight - .5) * 2).toFixed(2));
   });
   $('#replay').addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
-  $('#toDock').addEventListener('click', () => { setDock(5); });
 
   function onResize() { layout(); initStars(); needs = true; }
   addEventListener('resize', onResize);
