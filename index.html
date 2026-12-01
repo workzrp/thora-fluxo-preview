@@ -431,6 +431,22 @@ button{font:inherit;color:inherit}
 }
 
 @media (max-width:860px){.brand{gap:7px}.brand .mark{width:32px;height:32px}.brand b{font-size:18px;letter-spacing:-.045em}}
+
+/* As descrições do repositório precisam permanecer visíveis mesmo em telas baixas */
+.dock .dlab small,
+.dock .cell small{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  color:var(--mut)!important;
+  font-size:clamp(9px,.72vw,11px)!important;
+  line-height:1.35!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  margin-top:4px!important;
+}
+.dock .dlab>div,.dock .cell>div{min-width:0}
+.dock .dlab,.dock .cell{align-items:flex-start}
 </style>
 </head>
 <body>
