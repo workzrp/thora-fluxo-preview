@@ -736,7 +736,7 @@ button{font:inherit;color:inherit}
             <span class="kick" data-t=".1"><i class="ic" data-i="check"></i>Fluxo concluído com sucesso</span>
             <h2 data-t=".2">Arte final no ar.</h2>
             <p data-t=".4">A demanda se conclui e o material final é publicado. A versão aprovada volta ao repositório e alimenta o aprendizado: a próxima demanda já nasce mais inteligente.</p>
-            <div class="cta" data-t=".6"><button class="btn pri" id="replay">Rever o fluxo</button><button class="btn" id="toDock">Solicite uma demonstração</button></div>
+            <div class="cta" data-t=".6"><button class="btn pri" id="replay">Rever o fluxo</button><a class="btn demo-cta" id="toDock" href="https://wa.me/5516981660756?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20a%20Braindly." target="_blank" rel="noopener noreferrer">Solicite uma demonstração</a></div>
           </div>
         </div>
       </div>
@@ -1125,7 +1125,7 @@ button{font:inherit;color:inherit}
     poster.style.setProperty('--my', ((e.clientY / innerHeight - .5) * 2).toFixed(2));
   });
   $('#replay').addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
-  $('#toDock').addEventListener('click', () => { setDock(5); });
+  // O CTA final agora abre diretamente a conversa no WhatsApp.
 
   function onResize() { layout(); initStars(); needs = true; }
   addEventListener('resize', onResize);
@@ -1165,4 +1165,43 @@ button{font:inherit;color:inherit}
 }
 @media(max-width:760px){
   .briefing-demo{height:clamp(300px,42vh,370px)}
+}
+
+
+/* CTA de demonstração: mesmo acabamento dos cards roxos da home */
+.btn.demo-cta{
+  position:relative;
+  isolation:isolate;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  border:1px solid rgba(217,118,255,.62);
+  background:linear-gradient(135deg,#7415c8 0%,#6410b4 52%,#4f168e 100%);
+  color:#fff;
+  box-shadow:0 5px 18px rgba(65,10,95,.28),inset 0 1px 0 rgba(255,255,255,.16);
+  text-decoration:none;
+  transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;
+}
+.btn.demo-cta::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  border-radius:inherit;
+  background:linear-gradient(112deg,transparent 18%,rgba(255,255,255,.10) 46%,transparent 70%);
+  opacity:.42;
+  transition:opacity .22s ease,transform .45s ease;
+  transform:translateX(-55%);
+}
+.btn.demo-cta:hover{
+  transform:translateY(-2px);
+  filter:saturate(1.08) brightness(1.08);
+  box-shadow:0 10px 28px rgba(111,53,145,.42),inset 0 1px 0 rgba(255,255,255,.2);
+}
+.btn.demo-cta:hover::before{opacity:.85;transform:translateX(55%)}
+.btn.demo-cta:focus-visible{outline:2px solid #d9b5ff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+  .btn.demo-cta,.btn.demo-cta::before{transition:none!important}
 }
