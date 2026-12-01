@@ -448,6 +448,19 @@ button{font:inherit;color:inherit}
 .dlab .dock-icon{display:grid;place-items:center;font-family:'Material Symbols Rounded';font-size:23px;font-weight:400;line-height:1;font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
 .cell .dock-symbol{display:grid;place-items:center;font-family:'Material Symbols Rounded';font-size:22px;font-weight:400;line-height:1;font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
 
+
+/* Cor única para todos os ícones do rodapé, inclusive no estado ativo */
+.dock-in > .dlab .dock-icon,
+.dock-in > .cell .dock-symbol,
+.dock-in > .cell.on .dock-symbol{
+  color:var(--vio2);
+  background:color-mix(in srgb,var(--vio) 18%,transparent);
+  border:1px solid color-mix(in srgb,var(--vio2) 22%,transparent);
+}
+.dock-in > .cell.on .dock-symbol{
+  color:var(--vio2);
+  background:color-mix(in srgb,var(--vio) 18%,transparent);
+}
 /* Padronização rigorosa dos ícones do rodapé */
 .dock-in > .dlab,
 .dock-in > .cell{min-width:0;box-sizing:border-box}
