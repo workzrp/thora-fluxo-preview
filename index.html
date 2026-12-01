@@ -501,6 +501,75 @@ button{font:inherit;color:inherit}
   .dock .cell:hover{transform:none}
   .dock .cell::before,.dock .cell::after{transition:none}
 }
+
+/* Rodapé: todos os blocos compartilham hover e alinhamento vertical */
+.dock .dlab,.dock .cell{
+  align-items:center!important;
+}
+.dock .dlab>div,.dock .cell>div{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-self:center;
+  gap:0;
+  min-width:0;
+}
+.dock .dlab b,.dock .cell b{
+  min-height:0!important;
+  margin:0!important;
+  line-height:1.2!important;
+}
+.dock .dlab small,.dock .cell small{
+  margin:4px 0 0!important;
+  line-height:1.3!important;
+}
+.dock .dlab{
+  position:relative;
+  isolation:isolate;
+  border:1px solid transparent;
+  border-radius:15px;
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background-color .22s ease;
+}
+.dock .dlab::before,.dock .dlab::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .2s ease;
+}
+.dock .dlab::before{
+  z-index:-1;
+  background:radial-gradient(190px circle at var(--spec-x,50%) var(--spec-y,50%),rgba(205,187,255,.19),rgba(153,119,255,.07) 38%,transparent 72%);
+}
+.dock .dlab::after{
+  z-index:1;
+  padding:1px;
+  background:radial-gradient(150px circle at var(--spec-x,50%) var(--spec-y,50%),rgba(235,224,255,.9),rgba(156,121,255,.42) 34%,rgba(255,255,255,.08) 68%,transparent 78%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+}
+@media(hover:hover) and (pointer:fine){
+  .dock .dlab:hover{
+    transform:translate3d(0,-2px,0) scale(1.025);
+    border-color:rgba(190,164,255,.28);
+    background:rgba(255,255,255,.045);
+    box-shadow:0 10px 28px -18px rgba(165,125,255,.55),0 0 18px -12px rgba(220,205,255,.65);
+  }
+  .dock .dlab:hover::before,.dock .dlab:hover::after{opacity:1}
+}
+.dock .dlab:focus-visible{outline:2px solid rgba(190,164,255,.8);outline-offset:2px}
+@media(max-width:760px){
+  .dock .cell{align-items:center!important;text-align:center}
+  .dock .cell>div{align-items:center}
+}
+@media(prefers-reduced-motion:reduce){
+  .dock .dlab{transition:none}
+  .dock .dlab:hover{transform:none}
+  .dock .dlab::before,.dock .dlab::after{transition:none}
+}
 </style>
 </head>
 <body>
@@ -811,7 +880,7 @@ button{font:inherit;color:inherit}
   const HO = ['Nova demanda', 'Briefing estruturado e validado', 'Tarefas distribuídas e contexto', 'Resultado aprovado', 'Material final publicado'];
 
   /* Specular highlight: acompanha o ponteiro somente nos cards do rodapé */
-  $$('.dock .cell').forEach(cell => {
+  $('.dock .cell, .dock .dlab').forEach(cell => {
     cell.addEventListener('pointermove', e => {
       if (e.pointerType !== 'mouse') return;
       const r = cell.getBoundingClientRect();
