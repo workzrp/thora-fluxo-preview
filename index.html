@@ -117,11 +117,11 @@ button{font:inherit;color:inherit}
 .metrics b{display:block;font-size:12.5px}
 .metrics small{color:var(--mut);font-size:11px}
 .orbit{--O:min(46vh,34vw);position:relative;flex:0 0 var(--O);width:var(--O);height:var(--O);margin-right:clamp(0px,2vw,36px)}.orbit{cursor:grab;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}.orbit[data-dragging],.orbit[data-dragging] *{cursor:grabbing!important}
-.orbit .r{position:absolute;inset:0;border:1px dashed var(--line);border-radius:50%}
-.orbit .r2{inset:17%;border-style:solid;opacity:.55}
+.orbit .r{position:absolute;inset:0;border:1px dashed var(--line);border-radius:50%;transform:rotate(-8deg) scaleY(.68);transform-origin:center}
+.orbit .r2{inset:17%;border-style:solid;opacity:.55;transform:rotate(-8deg) scaleY(.68);transform-origin:center}
 .orbit .core{position:absolute;inset:33%;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 68%)}
 .orbit .core svg{width:66%;height:66%;filter:drop-shadow(0 0 24px var(--glow));animation:float 5s ease-in-out infinite}
-.orbit .on{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;align-items:center;gap:5px;transform:translate(-50%,-50%) rotate(calc(var(--b) + var(--rot,0deg))) translateX(calc(var(--O)*.5)) rotate(calc(-1*(var(--b) + var(--rot,0deg)))) scale(var(--depth-scale,1));transform-origin:center;will-change:transform,opacity;transition:opacity .18s ease-out}
+.orbit .on{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;align-items:center;gap:5px;transform:translate(-50%,-50%);transform-origin:center;will-change:transform,opacity;transition:opacity .18s ease-out}
 .orbit .on b{width:clamp(36px,6vh,50px);height:clamp(36px,6vh,50px);border-radius:50%;display:grid;place-items:center;font-size:13px;color:#fff;background:linear-gradient(140deg,var(--vio2),var(--vio));box-shadow:0 0 24px var(--glow)}
 .orbit .on:nth-of-type(4) b{background:linear-gradient(140deg,#35E6D6,#0A9C98)}
 .orbit .on:nth-of-type(5) b{background:linear-gradient(140deg,#5CF0A8,#16A065)}
@@ -841,14 +841,24 @@ button{font:inherit;color:inherit}
     }
     const speed = orbitMotionQuery.matches || orbitDrag ? 0 : (orbit.matches(':hover') ? .3 : 1);
     orbitAngle = (orbitAngle + dt * (360 / 58) * speed) % 360;
-    orbit.style.setProperty('--rot', orbitAngle.toFixed(2) + 'deg');
+    const orbitWidth = orbit.clientWidth;
+    const orbitHeight = orbit.clientHeight;
+    const radiusX = orbitWidth * .5;
+    const radiusY = orbitHeight * .34;
+    const tilt = -8 * Math.PI / 180;
+    const cosTilt = Math.cos(tilt), sinTilt = Math.sin(tilt);
     orbitNodes.forEach((node, index) => {
       const radians = (orbitAngles[index] + orbitAngle) * Math.PI / 180;
       const depth = Math.sin(radians);
       const weight = (depth + 1) / 2;
       const scale = 1 + .5 * (.3 * weight - .45 * (1 - weight));
       const opacity = 1 - .5 * .55 * (1 - weight);
-      node.style.setProperty('--depth-scale', scale.toFixed(3));
+      // Elipse em perspectiva: achatamento vertical e leve inclinação do plano.
+      const rawX = Math.cos(radians) * radiusX;
+      const rawY = Math.sin(radians) * radiusY;
+      const x = rawX * cosTilt - rawY * sinTilt;
+      const y = rawX * sinTilt + rawY * cosTilt;
+      node.style.transform = `translate(calc(-50% + ${x.toFixed(2)}px), calc(-50% + ${y.toFixed(2)}px)) scale(${scale.toFixed(3)})`;
       node.style.opacity = opacity.toFixed(3);
       node.style.zIndex = String(Math.round(10 + weight * 100));
     });
