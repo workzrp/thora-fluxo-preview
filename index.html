@@ -443,7 +443,14 @@ button{font:inherit;color:inherit}
 
 /* Textos explicativos das etapas */
 .stage-desc{max-width:920px;margin:0 0 clamp(16px,2.4vh,24px);color:var(--mut);font-size:clamp(13px,1.05vw,15px);line-height:1.75}
+
+/* Google Material Symbols no rodapé */
+.dlab .dock-icon{display:grid;place-items:center;font-family:'Material Symbols Rounded';font-size:23px;font-weight:400;line-height:1;font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
+.cell .dock-symbol{display:grid;place-items:center;font-family:'Material Symbols Rounded';font-size:22px;font-weight:400;line-height:1;font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL@20..48,400,0..1&display=swap" rel="stylesheet">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -485,7 +492,7 @@ button{font:inherit;color:inherit}
           <div class="metrics">
             <div class="glass"><i class="ic" data-i="bolt"></i><span><b>Mais velocidade</b><small>Da ideia à entrega</small></span></div>
             <div class="glass"><i class="ic" data-i="target"></i><span><b>Mais consistência</b><small>Com o padrão da marca</small></span></div>
-            <div class="glass"><i class="ic" data-i="chart"></i><span><b>Mais resultado</b><small>Com IA e pessoas juntas</small></span></div>
+            <div class="glass"><span class="ic dock-symbol material-symbols-rounded" aria-hidden="true">model_training</span><span><b>Mais resultado</b><small>Com IA e pessoas juntas</small></span></div>
           </div>
           <div class="hint" id="hint"><span class="mouse"></span><span>Role para a demanda avançar</span></div>
         </div>
@@ -634,10 +641,10 @@ button{font:inherit;color:inherit}
 <footer class="dock" aria-label="06 Repositório">
   <div class="dock-in">
     <div class="dcap" id="dcap"><em id="dArrow">↑</em><span id="dText"></span></div>
-    <div class="dlab"><span class="badge">06</span><div><b>Repositório</b><small>Memória e biblioteca da operação</small></div></div>
-    <div class="cell"><i class="ic" data-i="book"></i><div><b>Conhecimento da marca</b><small>Guide Book, Guide Design, logos, fontes, voz e regras.</small></div></div>
-    <div class="cell"><i class="ic" data-i="image"></i><div><b>Biblioteca de produção</b><small>Templates, assets, referências e materiais aprovados.</small></div></div>
-    <div class="cell"><i class="ic" data-i="db"></i><div><b>Arquivos e versões</b><small>Originais, versões intermediárias e entregas finais.</small></div></div>
+    <div class="dlab"><span class="badge dock-icon material-symbols-rounded" aria-hidden="true">inventory_2</span><div><b>Repositório</b><small>Memória e biblioteca da operação</small></div></div>
+    <div class="cell"><span class="ic dock-symbol material-symbols-rounded" aria-hidden="true">menu_book</span><div><b>Conhecimento da marca</b><small>Guide Book, Guide Design, logos, fontes, voz e regras.</small></div></div>
+    <div class="cell"><span class="ic dock-symbol material-symbols-rounded" aria-hidden="true">perm_media</span><div><b>Biblioteca de produção</b><small>Templates, assets, referências e materiais aprovados.</small></div></div>
+    <div class="cell"><span class="ic dock-symbol material-symbols-rounded" aria-hidden="true">folder_copy</span><div><b>Arquivos e versões</b><small>Originais, versões intermediárias e entregas finais.</small></div></div>
     <div class="cell"><i class="ic" data-i="chart"></i><div><b>Aprendizado</b><small>Feedbacks, aprovações e padrões para melhorar a operação.</small></div></div>
   </div>
 </footer>
