@@ -1038,6 +1038,10 @@ button{font:inherit;color:inherit}
 }
 
 
+/* MOBILE: hide the top timeline; keep desktop navigation unchanged */
+@media screen and (max-width: 760px) {
+  .hud .rail { display: none !important; }
+}
 /* MOBILE SPACING PASS V3 — isolated to narrow screens */
 @media screen and (max-width: 760px) {
   html, body {
