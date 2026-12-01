@@ -378,6 +378,40 @@ button{font:inherit;color:inherit}
 .drow .ic{color:var(--grn)}
 .drow .dn{margin-left:auto;color:var(--vio2);animation:drop 1.4s infinite}
 
+/* Destaque de sucesso da etapa 04 — celebração da entrega */
+.deliv .delivery-success{
+  position:relative;
+  overflow:hidden;
+  padding:16px 18px;
+  border:1px solid rgba(111,245,201,.48);
+  border-radius:16px;
+  background:linear-gradient(115deg,#087b58 0%,#10a77b 52%,#19b9a8 100%);
+  color:#fff;
+  box-shadow:0 10px 26px rgba(9,151,112,.24),inset 0 1px 0 rgba(255,255,255,.2);
+}
+.deliv .delivery-success::after{
+  content:"";
+  position:absolute;
+  width:190px;height:190px;
+  right:-70px;top:-115px;
+  border-radius:50%;
+  pointer-events:none;
+  background:radial-gradient(circle,rgba(210,255,239,.28),transparent 68%);
+}
+.deliv .delivery-success .ic{
+  position:relative;z-index:1;
+  width:40px;height:40px;padding:9px;
+  flex:none;border-radius:50%;
+  background:rgba(255,255,255,.18);
+  color:#fff;
+  border:1px solid rgba(255,255,255,.24);
+}
+.deliv .delivery-success b{font-size:15px;color:#fff;letter-spacing:-.01em}
+.deliv .delivery-success small{display:block;margin-top:3px;color:rgba(244,255,251,.88);font-size:12px;opacity:1}
+@media(prefers-reduced-motion:reduce){
+  .deliv .delivery-success{transition:none!important}
+}
+
 /* ---------- 05 arte final ---------- */
 .fin{display:flex;align-items:center;justify-content:center;gap:clamp(24px,6vw,96px)}
 .pw{--ph:min(62vh,620px);perspective:1400px;flex:none}
@@ -689,10 +723,7 @@ button{font:inherit;color:inherit}
             </div>
             <div class="files" data-t=".17"><u>PNG<small>1080 × 1350</small></u><u>MP4<small>15 s</small></u><u>PDF<small>apresentação</small></u></div>
             <div class="links" data-t=".3"><span><i class="ic" data-i="link"></i>Link de download</span><span><i class="ic" data-i="eye"></i>Link de visualização</span></div>
-            <div class="toast" data-t=".43"><i class="ic" data-i="bell"></i><div><b>Sua demanda foi entregue</b><small>Acesse os arquivos e valide.</small></div></div>
-            <div class="drow" data-t=".55"><i class="ic" data-i="eye"></i>Visualizada e validada pelo demandante</div>
-            <div class="drow" data-t=".69"><i class="ic" data-i="clipcheck"></i>Conclusão registrada no histórico</div>
-            <div class="drow" data-t=".82"><i class="ic" data-i="archive"></i>Materiais e versões arquivados<span class="dn">↓ repositório</span></div>
+            <div class="toast delivery-success" data-t=".43"><i class="ic" data-i="check"></i><div><b>Sua demanda foi entregue!</b><small>Tudo pronto. Seus arquivos já estão disponíveis.</small></div></div>
           </div>
         </div>
       </div>
