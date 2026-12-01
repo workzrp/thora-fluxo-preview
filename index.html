@@ -117,47 +117,45 @@ button{font:inherit;color:inherit}
 .metrics b{display:block;font-size:12.5px}
 .metrics small{color:var(--mut);font-size:11px}
 
-/* Neon Gradient Card — aplicado somente aos três cards da home */
+/* Home feature cards — identidade do CTA Iniciar Briefing da plataforma */
 .metrics .glass{
   position:relative;
   isolation:isolate;
-  z-index:0;
-  border:1px solid transparent;
-  background:linear-gradient(145deg,rgba(25,17,57,.94),rgba(13,8,35,.96)) padding-box;
-  box-shadow:0 8px 26px rgba(0,0,0,.16);
-  transition:transform .28s ease,box-shadow .28s ease;
+  overflow:hidden;
+  border:1px solid rgba(217,118,255,.62);
+  background:linear-gradient(135deg,#7415c8 0%,#6410b4 52%,#4f168e 100%);
+  box-shadow:0 5px 18px rgba(65,10,95,.28),inset 0 1px 0 rgba(255,255,255,.16);
+  color:#fff;
+  transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;
 }
-.metrics .glass::before,
-.metrics .glass::after{
+.metrics .glass::before{
   content:"";
   position:absolute;
-  inset:-1.5px;
-  border-radius:inherit;
-  pointer-events:none;
+  inset:0;
   z-index:-1;
-  background:linear-gradient(135deg,#8B5CFF 0%,#B49CFF 38%,#2BE3D3 72%,#8B5CFF 100%);
-  background-size:220% 220%;
-  animation:homeNeonFlow 4.5s ease-in-out infinite alternate;
+  pointer-events:none;
+  border-radius:inherit;
+  background:linear-gradient(112deg,transparent 18%,rgba(255,255,255,.10) 46%,transparent 70%);
+  opacity:.42;
+  transition:opacity .22s ease,transform .45s ease;
+  transform:translateX(-55%);
 }
-.metrics .glass::after{
-  inset:-3px;
-  filter:blur(13px);
-  opacity:.24;
-  transition:opacity .28s ease,filter .28s ease;
+.metrics .glass b{color:#fff}
+.metrics .glass small{color:rgba(250,240,255,.82)}
+.metrics .glass .ic{
+  background:rgba(255,255,255,.14);
+  color:#f3d7ff;
+  border:1px solid rgba(255,255,255,.12);
 }
 .metrics .glass:hover{
-  transform:translateY(-3px) scale(1.025);
-  box-shadow:0 12px 32px rgba(80,48,170,.2);
+  transform:translateY(-2px);
+  filter:saturate(1.08) brightness(1.08);
+  box-shadow:0 10px 28px rgba(111,53,145,.42),inset 0 1px 0 rgba(255,255,255,.2);
 }
-.metrics .glass:hover::after{opacity:.52;filter:blur(16px)}
-@keyframes homeNeonFlow{
-  0%{background-position:0% 30%}
-  100%{background-position:100% 70%}
-}
+.metrics .glass:hover::before{opacity:.85;transform:translateX(55%)}
 @media (prefers-reduced-motion:reduce){
-  .metrics .glass,.metrics .glass::before,.metrics .glass::after{animation:none!important;transition:none!important}
+  .metrics .glass,.metrics .glass::before{transition:none!important}
 }
-
 .orbit{--O:min(58vh,42vw);position:relative;flex:0 0 var(--O);width:var(--O);height:var(--O);margin-right:clamp(0px,2vw,36px)}.orbit{cursor:grab;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}.orbit[data-dragging],.orbit[data-dragging] *{cursor:grabbing!important}
 .orbit .r{position:absolute;inset:0;border:1px dashed var(--line);border-radius:50%;transform:rotate(-8deg) scaleY(.68);transform-origin:center}
 .orbit .r2{inset:17%;border-style:solid;opacity:.55;transform:rotate(-8deg) scaleY(.68);transform-origin:center}
