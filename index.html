@@ -121,11 +121,11 @@ button{font:inherit;color:inherit}
 .orbit .r2{inset:17%;border-style:solid;opacity:.55}
 .orbit .core{position:absolute;inset:33%;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 68%)}
 .orbit .core svg{width:66%;height:66%;filter:drop-shadow(0 0 24px var(--glow));animation:float 5s ease-in-out infinite}
-.orbit .on{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;align-items:center;gap:5px;transform:translate(-50%,-50%) rotate(calc(var(--b) + var(--rot,0deg))) translateX(calc(var(--O)*.5)) rotate(calc(-1*(var(--b) + var(--rot,0deg))))}
+.orbit .on{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;align-items:center;gap:5px;transform:translate(-50%,-50%) rotate(calc(var(--b) + var(--rot,0deg))) translateX(calc(var(--O)*.5)) rotate(calc(-1*(var(--b) + var(--rot,0deg)))) scale(var(--depth-scale,1));transform-origin:center;will-change:transform,opacity;transition:opacity .18s ease-out}
 .orbit .on b{width:clamp(36px,6vh,50px);height:clamp(36px,6vh,50px);border-radius:50%;display:grid;place-items:center;font-size:13px;color:#fff;background:linear-gradient(140deg,var(--vio2),var(--vio));box-shadow:0 0 24px var(--glow)}
 .orbit .on:nth-of-type(4) b{background:linear-gradient(140deg,#35E6D6,#0A9C98)}
 .orbit .on:nth-of-type(5) b{background:linear-gradient(140deg,#5CF0A8,#16A065)}
-.orbit .on span{font-size:11.5px;font-weight:600;background:var(--surf2);padding:2px 9px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.orbit .on span{font-size:11.5px;font-weight:600;background:var(--surf2);padding:2px 9px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}.orbit .on b{transition:box-shadow .2s ease-out,filter .2s ease-out}.orbit .on:hover b{filter:brightness(1.14);box-shadow:0 0 30px var(--glow)}
 .hint{display:flex;align-items:center;gap:12px;margin-top:clamp(14px,3vh,28px);color:var(--mut);font-size:12.5px}
 .hint .mouse{width:20px;height:32px;border:2px solid var(--vio2);border-radius:12px;position:relative}
 .hint .mouse::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--vio2);animation:wheel 1.6s infinite}
@@ -822,8 +822,32 @@ button{font:inherit;color:inherit}
     dcap.classList.remove('on');
   }
 
-  /* órbita do hero */
+  /* órbita do hero — profundidade inspirada no Orbit Images do React Bits */
   const orbit = $('#orbit');
+  const orbitNodes = orbit ? $('.on', orbit) : [];
+  const orbitAngles = orbitNodes.map(node => parseFloat(node.style.getPropertyValue('--b')) || 0);
+  const orbitMotionQuery = matchMedia('(prefers-reduced-motion: reduce)');
+  let orbitAngle = 0, orbitLastTime = 0;
+  function updateOrbit(now) {
+    if (!orbitNodes.length) return;
+    if (!orbitLastTime) orbitLastTime = now;
+    const dt = Math.min((now - orbitLastTime) / 1000, .05);
+    orbitLastTime = now;
+    const speed = orbitMotionQuery.matches ? 0 : (orbit.matches(':hover') ? .3 : 1);
+    orbitAngle = (orbitAngle + dt * (360 / 58) * speed) % 360;
+    orbit.style.setProperty('--rot', orbitAngle.toFixed(2) + 'deg');
+    orbitNodes.forEach((node, index) => {
+      const radians = (orbitAngles[index] + orbitAngle) * Math.PI / 180;
+      const depth = Math.sin(radians);
+      const weight = (depth + 1) / 2;
+      const scale = 1 + .5 * (.3 * weight - .45 * (1 - weight));
+      const opacity = 1 - .5 * .55 * (1 - weight);
+      node.style.setProperty('--depth-scale', scale.toFixed(3));
+      node.style.opacity = opacity.toFixed(3);
+      node.style.zIndex = String(Math.round(10 + weight * 100));
+    });
+  }
+  orbitMotionQuery.addEventListener?.('change', () => { orbitLastTime = 0; });
 
   /* ---------- estrelas ---------- */
   const cv = $('#stars'), cx = cv.getContext('2d'), au = $$('.aurora i');
@@ -884,10 +908,10 @@ button{font:inherit;color:inherit}
       L.o = o; ho.style.setProperty('--o', o);
       if (s.travel >= 0) { ho.style.setProperty('--t', s.travel.toFixed(3)); if (hoText.textContent !== HO[s.scene]) hoText.textContent = HO[s.scene]; }
     }
-    if (s.cam < 1.4) orbit.style.setProperty('--rot', (s.cam * 72).toFixed(1) + 'deg');
     needs = false;
   }
   function frame() {
+    updateOrbit(performance.now());
     const target = scrollY;
     if (target !== cur) { cur += (target - cur) * (reduce ? 1 : .14); if (Math.abs(target - cur) < .3) cur = target; needs = true; }
     if (needs || vel !== 0) render(cur);
