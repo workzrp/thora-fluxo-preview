@@ -232,6 +232,21 @@ button{font:inherit;color:inherit}
 @media (max-width:420px){.briefing-layout{gap:10px}.story-steps{gap:5px}.story-step{grid-template-columns:1fr;gap:4px}.story-copy{display:none}.story-note{display:none}.demo-context{grid-template-columns:1fr 1fr}.context-field.job{display:flex}.demo-status{grid-column:1/-1}.briefing-demo{padding:7px}.demo-messages{min-height:110px;max-height:110px}}
 @media (prefers-reduced-motion:reduce){.briefing-story *,.briefing-demo,.demo-message,.generated-brief{animation:none!important;transition:none!important}.typing-dots i{animation:none!important;opacity:.8}}
  
+
+/* Resultado final do briefing: substitui o chat ao concluir a demonstração */
+.handoff{display:none!important}
+.briefing-result{min-height:clamp(275px,39vh,365px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:clamp(20px,3vw,38px);background:radial-gradient(ellipse at 50% 0%,rgba(91,226,174,.12),transparent 60%),linear-gradient(145deg,rgba(18,43,49,.72),rgba(10,7,29,.94));animation:briefIn .65s cubic-bezier(.23,1,.32,1) both}
+.result-check{display:grid;place-items:center;width:52px;height:52px;margin-bottom:15px;border:1px solid rgba(75,232,160,.42);border-radius:17px;background:rgba(75,232,160,.12);color:#6BE8B5;font-size:25px;box-shadow:0 0 32px rgba(75,232,160,.12)}
+.briefing-result h3{color:#F5FFF9;font:800 clamp(22px,3vh,30px) Sora,sans-serif;letter-spacing:-.03em}
+.result-rating{display:flex;align-items:center;gap:5px;margin:13px 0 7px;color:#FFD778;font-size:clamp(22px,3vh,29px);letter-spacing:2px;text-shadow:0 0 18px rgba(255,205,99,.25)}
+.result-rating-label{color:#B6AFCB;font-size:10px}
+.result-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;width:100%;max-width:530px;margin-top:24px}
+.result-summary div{padding:11px 8px;border:1px solid rgba(165,139,255,.2);border-radius:12px;background:rgba(255,255,255,.035)}
+.result-summary strong{display:block;color:#EDE7FF;font:700 10px Sora,sans-serif}
+.result-summary small{display:block;margin-top:4px;color:#AFA4D8;font-size:9px;line-height:1.4}
+.result-ready{display:inline-flex;align-items:center;gap:7px;margin-top:19px;color:#7BE8B9;font-size:10px}
+.result-ready i{width:6px;height:6px;border-radius:50%;background:#4BE8A0;box-shadow:0 0 10px rgba(75,232,160,.6)}
+@media(max-width:760px){.briefing-result{min-height:clamp(185px,28vh,245px);padding:15px}.result-check{width:38px;height:38px;margin-bottom:9px;font-size:19px;border-radius:12px}.briefing-result h3{font-size:19px}.result-rating{font-size:22px;margin:8px 0 4px}.result-summary{gap:5px;margin-top:14px}.result-summary div{padding:7px 4px}.result-summary strong{font-size:8px}.result-summary small{font-size:7px}.result-ready{margin-top:11px;font-size:8px}}
 /* ---------- 02 pauta ---------- */
 .pauta{color:#F3F0FF;border-radius:28px;padding:clamp(12px,2.2vh,22px);background:linear-gradient(160deg,#1B1054,#0B0728 70%);border:1px solid rgba(165,139,255,.4);box-shadow:0 0 0 1px rgba(255,255,255,.04) inset,0 30px 90px -30px rgba(123,77,255,.8)}
 .pbar{display:flex;align-items:center;gap:10px;padding:2px 4px clamp(8px,1.6vh,16px);font-size:12.5px;color:#B8AEE6}
@@ -470,7 +485,6 @@ button{font:inherit;color:inherit}
         <header class="shead"><span class="badge b-vio">01</span><div><h2>Entrada / Briefing</h2><p>Uma conversa simples transforma a ideia em uma demanda completa</p></div></header>
         <div class="briefing-layout">
           <div class="briefing-story">
-            <div class="story-kicker">Briefing sem complicação</div>
             <h3 class="story-title">Sua ideia. Uma conversa. <em>Um briefing pronto.</em></h3>
             <p class="story-copy">Você conversa com a Braindly como falaria com alguém do time. O agente faz as perguntas certas, organiza o que você conta e transforma tudo em um briefing claro para a equipe.</p>
             <div class="story-steps">
@@ -484,14 +498,8 @@ button{font:inherit;color:inherit}
             <div class="demo-context">
               <div class="context-field"><span>Cliente</span><strong>Credicitrus <i>⌄</i></strong></div>
               <div class="context-field job"><span>Nome do job</span><strong>Campanha Plano Safra 2026</strong></div>
-              <div class="demo-status" id="demoStatus"><span class="live"></span><span id="demoStatusText">Conversa em andamento</span></div>
             </div>
             <div class="chat-window">
-              <div class="chat-top">
-                <div class="assistant-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#brainMark"/></svg></div>
-                <div><strong>Conversa com a Braindly</strong><small>Vamos construir seu briefing juntos</small></div>
-                <span class="secure-label"><i></i>Demonstração ao vivo</span>
-              </div>
               <div class="demo-messages" id="demoMessages" aria-hidden="true">
                 <div class="demo-message assistant">
                   <div class="message-avatar"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#brainMark"/></svg></div>
@@ -500,7 +508,6 @@ button{font:inherit;color:inherit}
               </div>
               <div class="demo-progress" id="demoProgress"><span id="demoProgressLabel">Entendendo a demanda</span><div class="progress-track"><i id="demoProgressBar"></i></div></div>
             </div>
-            <div class="demo-caption"><b>✦</b> Prévia ilustrativa de uma conversa com o agente</div>
           </div>
         </div>
       </div>
@@ -816,14 +823,12 @@ button{font:inherit;color:inherit}
 
   /* ---------- demonstração animada do briefing ---------- */
   const demoMessages = $('#demoMessages');
-  const demoStatus = $('#demoStatus');
-  const demoStatusText = $('#demoStatusText');
+  const chatWindow = $('.chat-window');
   const demoProgress = $('#demoProgress');
   const demoProgressLabel = $('#demoProgressLabel');
   const demoProgressBar = $('#demoProgressBar');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let demoTimers = [];
-  let demoCycle = 0;
   function scheduleDemo(fn, delay) { demoTimers.push(setTimeout(fn, delay)); }
   function messageMarkup(text, who) {
     const avatar = who === 'assistant'
@@ -834,41 +839,48 @@ button{font:inherit;color:inherit}
   function typingMarkup() {
     return '<div class="demo-message assistant"><div class="message-avatar"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#brainMark"/></svg></div><div class="message-content"><span class="message-author">Braindly</span><div class="typing-dots"><i></i><i></i><i></i></div></div></div>';
   }
+  function showChat() {
+    chatWindow.innerHTML = '<div class="demo-messages" id="demoMessages" aria-hidden="true">' +
+      messageMarkup('Oi! Vamos montar o briefing da Campanha Plano Safra. <strong>O que precisamos criar?</strong>', 'assistant') +
+      '</div><div class="demo-progress" id="demoProgress"><span id="demoProgressLabel">Entendendo a demanda</span><div class="progress-track"><i id="demoProgressBar" style="width:12%"></i></div></div>';
+  }
+  function showBriefingResult() {
+    chatWindow.innerHTML = '<div class="briefing-result">' +
+      '<div class="result-check">✓</div>' +
+      '<h3>Briefing completo</h3>' +
+      '<div class="result-rating" aria-label="Cinco estrelas">★★★★★</div>' +
+      '<div class="result-rating-label">Nota de qualidade do briefing · 5,0 / 5</div>' +
+      '<div class="result-summary">' +
+      '<div><strong>Objetivo</strong><small>Definido e organizado</small></div>' +
+      '<div><strong>Público</strong><small>Identificado</small></div>' +
+      '<div><strong>Direcionamento</strong><small>Pronto para a equipe</small></div>' +
+      '</div><div class="result-ready"><i></i>Pronto para seguir para a próxima etapa</div></div>';
+  }
   function startDemoCycle() {
     demoTimers.forEach(clearTimeout); demoTimers = [];
-    demoMessages.innerHTML = messageMarkup('Oi! Vamos montar o briefing da Campanha Plano Safra. <strong>O que precisamos criar?</strong>', 'assistant');
-    demoStatus.classList.remove('is-done');
-    demoStatusText.textContent = 'Conversa em andamento';
-    demoProgress.classList.remove('done');
-    demoProgressLabel.textContent = 'Entendendo a demanda';
-    demoProgressBar.style.width = '12%';
+    showChat();
+    const messages = $('#demoMessages');
+    const progressLabel = $('#demoProgressLabel');
+    const progressBar = $('#demoProgressBar');
     scheduleDemo(() => {
-      demoMessages.insertAdjacentHTML('beforeend', messageMarkup('Uma campanha para divulgar as condições do Plano Safra 2026.', 'user'));
-      demoProgressLabel.textContent = 'Organizando as informações';
-      demoProgressBar.style.width = '42%';
+      messages.insertAdjacentHTML('beforeend', messageMarkup('Uma campanha para divulgar as condições do Plano Safra 2026.', 'user'));
+      progressLabel.textContent = 'Organizando as informações';
+      progressBar.style.width = '42%';
     }, reducedMotion ? 150 : 1900);
     scheduleDemo(() => {
-      demoMessages.insertAdjacentHTML('beforeend', typingMarkup());
-      demoProgressLabel.textContent = 'Identificando os pontos principais';
-      demoProgressBar.style.width = '68%';
+      messages.insertAdjacentHTML('beforeend', typingMarkup());
+      progressLabel.textContent = 'Identificando os pontos principais';
+      progressBar.style.width = '68%';
     }, reducedMotion ? 300 : 3600);
     scheduleDemo(() => {
-      const typing = demoMessages.querySelector('.typing-dots');
+      const typing = messages.querySelector('.typing-dots');
       if (typing) typing.closest('.demo-message').remove();
-      demoMessages.insertAdjacentHTML('beforeend', messageMarkup('Perfeito! Já tenho o contexto. Vou estruturar objetivo, público e direcionamento para a equipe.', 'assistant'));
-      demoProgressLabel.textContent = 'Finalizando briefing';
-      demoProgressBar.style.width = '86%';
+      messages.insertAdjacentHTML('beforeend', messageMarkup('Perfeito! Já tenho o contexto. Vou estruturar objetivo, público e direcionamento para a equipe.', 'assistant'));
+      progressLabel.textContent = 'Finalizando briefing';
+      progressBar.style.width = '86%';
     }, reducedMotion ? 450 : 5000);
-    scheduleDemo(() => {
-      demoMessages.insertAdjacentHTML('beforeend',
-        '<div class="generated-brief"><div class="generated-icon">✓</div><div><strong>Briefing estruturado!</strong><small>Campanha Plano Safra 2026 · Credicitrus</small><div class="generated-tags"><span>Objetivo definido</span><span>Público identificado</span><span>Direcionamento organizado</span></div></div></div>');
-      demoStatus.classList.add('is-done');
-      demoStatusText.textContent = 'Briefing gerado';
-      demoProgress.classList.add('done');
-      demoProgressLabel.textContent = 'Briefing pronto para seguir';
-      demoProgressBar.style.width = '100%';
-    }, reducedMotion ? 600 : 6900);
-    scheduleDemo(() => { demoCycle++; startDemoCycle(); }, reducedMotion ? 5200 : 12500);
+    scheduleDemo(() => { showBriefingResult(); }, reducedMotion ? 600 : 6900);
+    scheduleDemo(() => { startDemoCycle(); }, reducedMotion ? 5200 : 12500);
   }
   startDemoCycle();
 
